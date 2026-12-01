@@ -1,0 +1,3 @@
+{"number": 7, "title": "Tidy the app shell", "url": "https://github.com/acme/web/pull/7", "state": "MERGED",
+ "mergedAt": "2026-11-07T12:00:00Z", "baseRefName": "main", "headRefName": "feature/ABC-100-shell",
+ "body": "", "files": [{"path": "src/app.tsx", "additions": 1, "deletions": 1}], "author": {"login": "ana"}}

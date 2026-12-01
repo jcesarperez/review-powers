@@ -110,6 +110,7 @@ assert "a gather missing a feed fails the layout check" \
 
 assert "hotel-api is read from a worktree of the local clone" \
   test "$(git -C "$CLONE" worktree list | grep -c "$OUT/repos/acme-hotel-api/tree")" = 1
+assert "a repo with no code tree gets the PR diff instead" test -s "$OUT/prs/fork-9/diff.patch"
 assert "the clone keeps its branch and uncommitted work" \
   sh -c "[ \"\$(git -C '$CLONE' branch --show-current)\" = my-work ] && [ -f '$CLONE/wip.txt' ]"
 assert "web, with no local clone, is cloned into the out dir" test -f "$OUT/repos/acme-web/tree/src/app.tsx"
@@ -129,7 +130,7 @@ assert "cleanup is safe to repeat" "$S/gather.py" --cleanup "$OUT"
   "https://jira-1.example.com/browse/abc-100?focusedCommentId=1" "$T/out2") >"$T/index2.txt" 2>"$T/stderr" ||
   ko "gather --owner exits 0" "$(cat "$T/stderr")"
 assert "the key comes from the URL path, not the host" grep -q '^Ticket ABC-100:' "$T/index2.txt"
-assert "--owner reaches every search" test "$(grep -c '^search prs .* --owner acme' "$T/gh.log")" = 3
+assert "--owner reaches every search" test "$(grep -c '^search prs "ABC-.* --owner acme' "$T/gh.log")" = 3
 assert "--owner leaves other owners' PRs out" sh -c "! grep -q 'other/fork' '$T/index2.txt'"
 "$S/gather.py" --cleanup "$T/out2" >/dev/null
 

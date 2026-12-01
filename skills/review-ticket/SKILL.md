@@ -19,8 +19,8 @@ follow-up worth its cost, not a blocker.
 
 ## Gather
 
-Needed: the ticket and every subtask; every PR whose title or branch names a
-key, with its changes and review feeds; per repo, the code at its default
+Needed: the ticket and every subtask; every PR whose title, body or comments name a
+key, or whose branch starts with it, with its changes and review feeds; per repo, the code at its default
 branch and its AI context. No ticket or no PR changes: stop and say what's
 missing. Anything else missing: name it in what you read.
 

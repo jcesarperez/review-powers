@@ -1,0 +1,6 @@
+diff --git a/port.txt b/port.txt
+--- a/port.txt
++++ b/port.txt
+@@ -1 +1 @@
+-old
++new

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `review-ticket` finds PRs whose branch starts with the key (`feature/KEY-…`) even when the key appears nowhere else; before, the branch was only checked on PRs the text search had already returned.
+- `review-ticket` says when Jira returned only some of a ticket's comments, in the ticket file and in the failures list.
+- `review-ticket` fetches the PR diff when a repo's code can't be checked out, so the review still has something to read.
+
 ## [1.5.1] - 2026-11-26
 
 ### Changed

@@ -446,8 +446,14 @@ def write_issue(key, f, out):
         L.append("subtasks: " + ", ".join(f"{s['key']} [{name_of(s['fields'].get('status'))}]" for s in subs))
     desc = tidy(adf(f.get("description")))
     L += ["", "## Description", "", desc or "(empty)", ""]
-    comments = (f.get("comment") or {}).get("comments") or []
-    L += [f"## Comments ({len(comments)})", ""]
+    cfield = f.get("comment") or {}
+    comments = cfield.get("comments") or []
+    total = cfield.get("total")
+    if isinstance(total, int) and total > len(comments):
+        ERRORS.append(f"{key}: only {len(comments)} of {total} comments returned; gather the rest by hand")
+        L += [f"## Comments ({len(comments)} of {total} — INCOMPLETE)", ""]
+    else:
+        L += [f"## Comments ({len(comments)})", ""]
     for c in comments:
         L += [f"### {name_of(c.get('author'), 'displayName')} · {(c.get('created') or '')[:10]}", "",
               tidy(adf(c.get("body"))), ""]
@@ -589,6 +595,30 @@ def search_prs(key, owner, hits):
                 ERRORS.append(f"gh pr view {slug}#{n}: {e}")
                 failed, kind = f"branch lookup failed for {slug}#{n}", "mention"
         hits.append((key, slug, n, h["state"], kind, title))
+    # The text search never sees a branch name; --head does (verified: matches a branch prefix).
+    nap(2.5)  # GitHub search allows 30 requests a minute
+    hargs = ["search", "prs", "--head", key, "--limit", "50", "--json", "repository,number,title,state"]
+    if owner:
+        hargs += ["--owner", owner]
+    try:
+        for h in gh_json(*hargs) or []:
+            slug, n = h["repository"]["nameWithOwner"], h["number"]
+            if any((k, s_, m, kd) == (key, slug, n, "own") for k, s_, m, _, kd, _ in hits):
+                continue
+            try:
+                # The prefix match also returns ABC-123-fix for ABC-12; the whole-key check settles it.
+                head = gh("pr", "view", str(n), "-R", slug, "--json", "headRefName", "-q", ".headRefName").strip()
+            except CmdError as e:
+                ERRORS.append(f"gh pr view {slug}#{n}: {e}")
+                failed = failed or f"branch lookup failed for {slug}#{n}"
+                continue
+            if not has_key(head, key):
+                continue
+            hits[:] = [t for t in hits if (t[0], t[1], t[2]) != (key, slug, n)]
+            hits.append((key, slug, n, h["state"], "own", h["title"]))
+    except (CmdError, json.JSONDecodeError) as e:
+        ERRORS.append(f"gh search prs --head {key}: {e}")
+        failed = failed or "branch search failed"
     if failed:
         return f"  {key}: search PARTIALLY failed ({failed}) — list may be incomplete"
     if not any(k == key and kind == "own" for k, _, _, _, kind, _ in hits):
@@ -596,8 +626,22 @@ def search_prs(key, owner, hits):
     return None
 
 
+def pr_dir(out, slug, n):
+    return out / "prs" / f"{slug.split('/')[1]}-{n}"
+
+
+def fetch_diff(slug, n, out):
+    """diff.patch for a PR whose repo has no code tree; a failure goes to the index."""
+    try:
+        (pr_dir(out, slug, n) / "diff.patch").write_text(gh("pr", "diff", str(n), "-R", slug, timeout=300))
+        return None
+    except CmdError as e:
+        ERRORS.append(f"gh pr diff {slug}#{n}: {e}")
+        return f"  {slug}#{n}: diff.patch FAILED (no code tree, no diff)"
+
+
 def fetch_pr(slug, n, key, out, touched, repos):
-    d = out / "prs" / f"{slug.split('/')[1]}-{n}"
+    d = pr_dir(out, slug, n)
     d.mkdir(parents=True, exist_ok=True)
     try:
         pr = gh_json("pr", "view", str(n), "-R", slug, "--json",
@@ -841,7 +885,7 @@ def main(argv):
     flush()
 
     # PRs
-    index += ["", "PRs (key in title or branch):"]
+    index += ["", "PRs (key in title, body or comments, or starting the branch name):"]
     hits = []
     for i, k in enumerate(keys):
         if i:
@@ -857,8 +901,9 @@ def main(argv):
             seen.add((h[1], h[2]))
             own.append(h)
     own.sort(key=lambda h: (h[1], h[2]))
-    touched, repos = {}, set()
+    touched, repos, pr_nums = {}, set(), {}
     for k, slug, n, *_ in own:
+        pr_nums.setdefault(slug, []).append(n)
         progress(f"fetching {slug}#{n}")
         index += fetch_pr(slug, n, k, out, touched, repos)
         flush()
@@ -896,6 +941,8 @@ def main(argv):
             except Exception as e:  # one broken repo must not cost the others
                 ERRORS.append(f"repo {slug}: {type(e).__name__}: {e}")
                 blocks[slug] = [f"  {slug}: FAILED (see Failed)"]
+            if any("FAILED" in l for l in blocks[slug]):
+                blocks[slug] += [m for m in (fetch_diff(slug, n, out) for n in pr_nums.get(slug, [])) if m]
         index += [l for b in blocks.values() for l in b]
     else:
         index.append("  none (no PR found)")
