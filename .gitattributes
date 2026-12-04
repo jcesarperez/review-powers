@@ -1,0 +1,3 @@
+# LF everywhere, even on Windows: Git for Windows checks out CRLF by default
+# (core.autocrlf), and bash fails on the \r in scripts, test fakes and goldens.
+* text=auto eol=lf

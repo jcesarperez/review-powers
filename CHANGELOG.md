@@ -8,6 +8,7 @@
 
 ### Fixed
 
+- Windows: `review-ticket`'s `gather.py` reads and writes UTF-8 instead of the locale code page, which crashed on a ticket or diff with an emoji or "č"; `.gitattributes` keeps LF line endings, so bash doesn't fail on scripts checked out with CRLF.
 - `review-ticket` finds PRs whose branch starts with the key (`feature/KEY-…`) even when the key appears nowhere else; before, the branch was only checked on PRs the text search had already returned.
 - `review-ticket` says when Jira returned only some of a ticket's comments, in the ticket file and in the failures list.
 - `review-ticket` fetches the PR diff when a repo's code can't be checked out, so the review still has something to read.

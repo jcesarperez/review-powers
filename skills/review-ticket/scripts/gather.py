@@ -68,7 +68,7 @@ class CmdError(Exception):
 def run(args, cwd=None, timeout=600):
     """Run a command; return stdout, raise CmdError with the first stderr line."""
     try:
-        p = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(args, cwd=cwd, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout)
     except subprocess.TimeoutExpired:
         raise CmdError(f"timed out after {timeout}s")
     except FileNotFoundError:
@@ -288,7 +288,7 @@ GENERATED_DIRS = re.compile(r"(?:^|.*/)(generated|__generated__|node_modules|ven
 def generated_attrs(tree):
     """Patterns the root .gitattributes marks linguist-generated."""
     try:
-        text = (Path(tree) / ".gitattributes").read_text(errors="replace")
+        text = (Path(tree) / ".gitattributes").read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []
     out = []
@@ -324,7 +324,7 @@ def stub_import(text):
 
 def line_count(path):
     try:
-        return len(path.read_text(errors="replace").splitlines())
+        return len(path.read_text(encoding="utf-8", errors="replace").splitlines())
     except OSError:
         return 0
 
@@ -357,7 +357,7 @@ def resolve_context(tree, touched):
     if rules.is_dir():
         for p in sorted(rules.rglob("*.md"), key=lambda x: str(x)):
             rel = str(p.relative_to(t))
-            globs = rule_paths(p.read_text(errors="replace"))
+            globs = rule_paths(p.read_text(encoding="utf-8", errors="replace"))
             if not globs:
                 acc.append(("broad", rel, "rule without paths: applies to every file"))
                 continue
@@ -378,7 +378,7 @@ def resolve_context(tree, touched):
         group, rel = acc[i][0], acc[i][1]
         src = t / rel
         if src.is_file():
-            for p in imports_of(src.read_text(errors="replace")):
+            for p in imports_of(src.read_text(encoding="utf-8", errors="replace")):
                 if not p or p.startswith(("~", "/")):
                     continue
                 if (src.parent / p).is_file():
@@ -399,7 +399,7 @@ def resolve_context(tree, touched):
         if row is None or not row[1].startswith(".claude/rules/"):
             continue
         k, rel, why = row
-        imp = stub_import((t / rel).read_text(errors="replace"))
+        imp = stub_import((t / rel).read_text(encoding="utf-8", errors="replace"))
         j = next((j for j, a in enumerate(acc) if imp and a and a[2].startswith(f"imported by {rel}")), None)
         if j is not None:
             root = " (resolved from the repo root)" if acc[j][2].endswith("(resolved from the repo root)") else ""
@@ -457,7 +457,7 @@ def write_issue(key, f, out):
     for c in comments:
         L += [f"### {name_of(c.get('author'), 'displayName')} · {(c.get('created') or '')[:10]}", "",
               tidy(adf(c.get("body"))), ""]
-    (out / "jira" / f"{key}.md").write_text("\n".join(L) + "\n")
+    (out / "jira" / f"{key}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 # --- PRs and feeds -----------------------------------------------------------
@@ -529,7 +529,7 @@ def feeds_fetch(owner, repo, n, out):
                 "submitted_at": c.get("submitted_at"), "url": c.get("html_url"), "body": strip_html_comments(c.get("body"))}
                for c in reviews_raw]
     for name, data in (("inline", inline), ("conversation", conv), ("reviews", reviews)):
-        (out / f"{name}.json").write_text(json.dumps(data, indent=2))
+        (out / f"{name}.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     roots = [c for c in inline if c["in_reply_to"] is None]
     resolved = sum(1 for c in roots if c["is_resolved"] is True)
@@ -565,7 +565,7 @@ def feeds_fetch(owner, repo, n, out):
             L.append(head + ": " + collapsed(r, notice(r)))
         else:
             L.append(head + ":\n" + indent(r["body"]))
-    (out / "feeds.md").write_text("\n".join(L) + "\n")
+    (out / "feeds.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     notes = n_conv_notes + n_rev_notes
     return (f"review threads: {len(roots)} ({len(roots) - resolved} open), conversation: {len(conv)}, "
             f"review bodies: {with_body}" + (f", bot notices collapsed: {notes}" if notes else "")
@@ -633,7 +633,7 @@ def pr_dir(out, slug, n):
 def fetch_diff(slug, n, out):
     """diff.patch for a PR whose repo has no code tree; a failure goes to the index."""
     try:
-        (pr_dir(out, slug, n) / "diff.patch").write_text(gh("pr", "diff", str(n), "-R", slug, timeout=300))
+        (pr_dir(out, slug, n) / "diff.patch").write_text(gh("pr", "diff", str(n), "-R", slug, timeout=300), encoding="utf-8")
         return None
     except CmdError as e:
         ERRORS.append(f"gh pr diff {slug}#{n}: {e}")
@@ -649,7 +649,7 @@ def fetch_pr(slug, n, key, out, touched, repos):
     except (CmdError, json.JSONDecodeError) as e:
         ERRORS.append(f"gh pr view {slug}#{n}: {e}")
         return [f"  {key}  {slug}#{n} -> FAILED"]
-    (d / "pr.json").write_text(json.dumps(pr, indent=2))
+    (d / "pr.json").write_text(json.dumps(pr, indent=2), encoding="utf-8")
     body = tidy(re.sub(r"<!--[\s\S]*?-->", "", pr.get("body") or ""))
     files = pr.get("files") or []
     L = [f"# {slug}#{pr['number']} — {pr['title']}", pr["url"],
@@ -658,7 +658,7 @@ def fetch_pr(slug, n, key, out, touched, repos):
          "", "## Description", "", body or "(empty)", "", f"## Files ({len(files)})", ""]
     L += [f"- {f['path']} (+{f['additions']}/-{f['deletions']})" for f in files]
     L += ["", "Review comments and thread state: feeds.md"]
-    (d / "pr.md").write_text("\n".join(L) + "\n")
+    (d / "pr.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     touched.setdefault(slug, set()).update(f["path"] for f in files)
     repos.add(slug)
     head = f"  {key}  {slug}#{n} [{pr['state']}] {pr['title']}"
@@ -708,7 +708,7 @@ def find_clone(slug, repos_dirs):
 
 def remove_tree(rdir):
     src = rdir / "source"
-    clone = src.read_text().strip() if src.is_file() else ""
+    clone = src.read_text(encoding="utf-8").strip() if src.is_file() else ""
     if clone and Path(clone).is_dir():
         subprocess.run(["git", "-C", clone, "worktree", "remove", "--force", str(rdir / "tree")], capture_output=True)
         subprocess.run(["git", "-C", clone, "worktree", "prune"], capture_output=True)
@@ -720,7 +720,7 @@ def setup_repo(slug, out, touched, repos_dirs):
     d = out / "repos" / f"{owner}-{repo}"
     d.mkdir(parents=True, exist_ok=True)
     files = sorted(touched.get(slug, ()))
-    (d / "touched.txt").write_text("".join(f + "\n" for f in files))
+    (d / "touched.txt").write_text("".join(f + "\n" for f in files), encoding="utf-8")
     try:
         branch = gh("repo", "view", slug, "--json", "defaultBranchRef", "--jq", ".defaultBranchRef.name").strip()
     except CmdError as e:
@@ -728,7 +728,7 @@ def setup_repo(slug, out, touched, repos_dirs):
         return [f"  {slug}: FAILED (default branch unknown; no code, no context)"]
 
     remove_tree(d)  # a tree from an earlier run would make the checkout fail
-    (d / "source").write_text("")
+    (d / "source").write_text("", encoding="utf-8")
     found = find_clone(slug, repos_dirs)
     tree = d / "tree"
     if found:
@@ -745,7 +745,7 @@ def setup_repo(slug, out, touched, repos_dirs):
         except CmdError as e:
             ERRORS.append(f"git worktree add in {clone}: {e}")
             return [f"  {slug}: FAILED (cannot create a worktree of {clone})"]
-        (d / "source").write_text(f"{clone}\n")
+        (d / "source").write_text(f"{clone}\n", encoding="utf-8")
         how = f"worktree of {clone}"
     else:
         progress(f"{slug}: no local clone, shallow-cloning")
@@ -759,7 +759,7 @@ def setup_repo(slug, out, touched, repos_dirs):
 
     progress(f"{slug}: resolving AI context")
     ctx = resolve_context(tree, files)
-    (d / "context.tsv").write_text("".join("\t".join(r) + "\n" for r in ctx))
+    (d / "context.tsv").write_text("".join("\t".join(r) + "\n" for r in ctx), encoding="utf-8")
     always, broad, skips = ([r for r in ctx if r[0] == k] for k in ("always", "broad", "skip"))
 
     def entries(rows):
@@ -783,7 +783,7 @@ def setup_repo(slug, out, touched, repos_dirs):
         L += entries(broad)
     if skips:
         L += ["", "Not applicable to these changes:", ""] + entries(skips)
-    (d / "context.md").write_text("\n".join(L) + "\n")
+    (d / "context.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     return [f"  {slug}  {branch} @ {sha}  ({how})", f"      code:    {tree}",
             f"      context: {d / 'context.md'} ({len(always)} always, {len(broad)} broad, {len(skips)} not applicable)"]
 
@@ -817,10 +817,14 @@ def parse_args(argv):
 
 
 def main(argv):
+    # On Windows, files and redirected output default to the locale code page, so a
+    # ticket with an emoji or "č" would crash; gather.py reads and writes UTF-8.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
     if argv[:1] == ["context"]:
         if len(argv) != 3 or not Path(argv[1]).is_dir() or not Path(argv[2]).is_file():
             die("usage: gather.py context <tree> <files>")
-        for r in resolve_context(argv[1], Path(argv[2]).read_text().splitlines()):
+        for r in resolve_context(argv[1], Path(argv[2]).read_text(encoding="utf-8").splitlines()):
             print("\t".join(r))
         return
 
@@ -864,7 +868,7 @@ def main(argv):
             lines += ["", "(still gathering: this index is incomplete. If the gather has ended, "
                           "it was killed, and every PENDING line above is a failure.)"]
         tmp = out / "index.md.tmp"
-        tmp.write_text("\n".join(lines) + "\n")
+        tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
         tmp.replace(out / "index.md")
         return "\n".join(lines) + "\n"
 
