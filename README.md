@@ -58,7 +58,7 @@ Copy the folders in `skills/` into `.claude/skills/` (project) or `~/.claude/ski
 ```
 /review-pr https://github.com/acme/shop/pull/1234
 /review-pr-feedback https://github.com/acme/shop/pull/1234
-/review-ticket ABC-123
+/review-ticket https://acme.atlassian.net/browse/ABC-123
 ```
 
 With the plugin they are `/review-powers:review-pr`, `/review-powers:review-pr-feedback` and `/review-powers:review-ticket`.
