@@ -14,6 +14,13 @@ prints only counts and paths. Read the files you need. Generated files are left
 out of `diff.patch` and listed in `omitted.txt`; open one when it carries a
 contract.
 
+Without `gh` or `jq`, read the same with the GitHub tools you have (an MCP
+server, the API): the description, CI, the three comment feeds (inline threads
+with resolved and outdated state, conversation comments, review bodies)
+through every page, each with its count, zero included; and the diff, with
+generated files (lock files, `linguist-generated`, generated folders) set
+aside.
+
 We ship to a high-availability product. The cost of a bad merge is not a
 revert, it's a revert under load. Read for that.
 
@@ -26,7 +33,9 @@ So read past the boundary whenever the change touches something other code
 uses — a worktree checkout of the PR when the diff alone won't settle it.
 `${CLAUDE_SKILL_DIR}/scripts/checkout-pr.sh <PR>` makes one, detached in the
 scratch directory, so the user's checkout stays as it is; `--cleanup` removes
-it once you have read what you need.
+it once you have read what you need. Without the script, the same by hand:
+`git fetch <remote> pull/<n>/head`, then `git worktree add --detach` of
+`FETCH_HEAD` in the scratchpad.
 
 Account for the feeds, not just the findings. The description (which states
 intent, and makes claims worth checking rather than trusting), the ticket

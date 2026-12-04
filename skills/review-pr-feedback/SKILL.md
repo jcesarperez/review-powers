@@ -15,6 +15,11 @@ code, hands the user a verdict they can argue with, and only then acts.
 Start with `${CLAUDE_SKILL_DIR}/scripts/feeds.sh <PR>`: it saves every feed with
 its thread state to a scratch directory, says whether your tree is the PR's head
 commit, and prints a count per feed, zero included. Read the files you need.
+Without `gh` or `jq`, read the same with the GitHub tools you have (an MCP
+server, the API): the three feeds (inline threads with their ids and resolved
+and outdated state, conversation comments, review bodies) through every page,
+each with its count, zero included; then compare `git rev-parse HEAD` with the
+PR's head commit.
 
 Feedback hides on more feeds than the one you opened, so account for the feeds,
 not just the findings — an unread feed and an empty one look identical in a
@@ -142,7 +147,9 @@ An unanswered finding reads as ignored. Concise, kind, non-pedantic: what you
 did and why, pointing at the commit — or, for a rejection, what the code actually
 does. `${CLAUDE_SKILL_DIR}/scripts/reply.sh` posts replies, resolves threads, re-requests
 reviews and updates the description (no arguments prints its usage); it comes
-after the gate, never before.
+after the gate, never before. Without it, do the same with your GitHub tools;
+what they can't do (resolving a thread is often one), list for the user to do
+by hand.
 
 The loop closes when the reviewer looks again. Resolve the threads your pushed
 fixes settle, and leave the rejected ones open so the reviewer can answer your

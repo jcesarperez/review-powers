@@ -69,16 +69,18 @@ They only run when you call them. The agent never loads them on its own, so they
 
 | | `review-pr` | `review-pr-feedback` | `review-ticket` |
 |---|:-:|:-:|:-:|
-| bash | ✓ | ✓ | ✓ |
-| [GitHub CLI](https://cli.github.com) (`gh`), logged in | ✓ | ✓ | ✓ |
-| [`jq`](https://jqlang.github.io/jq) | ✓ | ✓ | ✓ |
-| `git` | ✓ | ✓ | ✓ |
+| `git` | recommended | ✓ | recommended |
+| bash | recommended | recommended | recommended |
+| [GitHub CLI](https://cli.github.com) (`gh`), logged in | recommended | recommended | recommended |
+| [`jq`](https://jqlang.github.io/jq) | recommended | recommended | recommended |
 | [Atlassian CLI](https://developer.atlassian.com/cloud/acli) (`acli`), logged in to your Jira site | | | recommended |
 | Python 3.8+ (standard library only) | | | recommended |
 
+The recommended tools are what the skills' scripts run on. Without them, each skill does the same work with whatever GitHub and Jira tools your agent has (an MCP server, the API), following the steps its `SKILL.md` describes. Install them anyway: a script fetches everything in one pass and does it the same way every time, so the review is faster and cheaper, and it reads exactly what it says it read. On Windows: `winget install GitHub.cli jqlang.jq`.
+
 - **`review-pr`** reads the PR, its diff, CI and comments through `gh`. It uses `git` to check the PR out in a separate worktree when the diff alone isn't enough. It reads the ticket through whatever Jira tool your agent has, if any.
-- **`review-pr-feedback`** reads the comments and posts the replies through `gh`. It works in your own checkout of the PR's branch, and uses `git` to check that it's at the PR's latest commit.
-- **`review-ticket`** reads Jira through `acli`, and the PRs through `gh`. It reads each repo's code and its own `CLAUDE.md`, `AGENTS.md` and rules from a worktree of your local clone, or a fresh clone when you have none. It also files the follow-up Task through `acli`, after a bash and `jq` script turns the Markdown into Jira's format. Without these tools it still runs, slower: it reads the ticket and the PRs with whatever Jira and GitHub tools your agent has, and stops only if it can't read the ticket or the PRs' changes.
+- **`review-pr-feedback`** reads the comments and posts the replies through `gh`. It works in your own checkout of the PR's branch, and uses `git` to check that it's at the PR's latest commit. Without `gh`, what your agent's tools can't post (often resolving a thread) it lists for you to do by hand.
+- **`review-ticket`** reads Jira through `acli`, and the PRs through `gh`. It reads each repo's code and its own `CLAUDE.md`, `AGENTS.md` and rules from a worktree of your local clone, or a fresh clone when you have none. It also files the follow-up Task through `acli`, after a bash and `jq` script turns the Markdown into Jira's format. Without these tools, or with a tracker other than Jira, it stops only if it can't read the ticket or the PRs' changes.
 
 ## What a report looks like
 
