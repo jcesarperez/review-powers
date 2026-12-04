@@ -31,8 +31,10 @@ missing. Anything else missing: name it in what you read.
   still PENDING once the run ended was not gathered: treat it as FAILED.
   Don't ask for the options: `--owner` when the context names the GitHub user
   or org, `--repos-dir` when it says where the clones live.
-- **No script**: collect it with your tools and lay it out as
-  [layout.md](layout.md) says.
+- **No script**: when one of those is missing, or the tickets aren't in
+  Jira: collect the same with the tools you have (the tracker's, the code
+  host's) and lay it out as [layout.md](layout.md) says. Story, subtask and
+  parent mean the tracker's nearest equivalent.
 - **Read from the index outward**, broadly:
   - Jira: descriptions, ACs, comments, links, parent. Their decisions
     (approach, split, scope cuts) are claims to check, not the yardstick.
@@ -218,5 +220,6 @@ acli jira workitem create -p <PROJECT> -t Task -s "<title>" --parent <PARENT> --
 acli jira workitem link create --out <NEW> --in <KEY> --type Relates --yes
 ```
 
-`<NEW>` is the create output's `key`. Without `acli`, any Jira tool for the
-same Task and link. Report the key, URL and failures.
+`<NEW>` is the create output's `key`. Without `acli` or Jira, the tracker's
+own tool for the same Task and link, with the Markdown as is where it takes
+Markdown. Report the key, URL and failures.

@@ -6,6 +6,10 @@
 
 - Deterministic tests for the `review-pr` and `review-pr-feedback` scripts (`tests/pr-scripts/run.sh`), run in CI. The evals are retired.
 
+### Changed
+
+- `review-ticket`'s fallback without the script also covers tickets outside Jira: it gathers with the tracker's and code host's tools, maps story, subtask and parent to the tracker's equivalents, and files the Task with the tracker's own tool, in Markdown where it takes it.
+
 ### Fixed
 
 - Windows: `review-ticket`'s `gather.py` reads and writes UTF-8 instead of the locale code page, which crashed on a ticket or diff with an emoji or "č"; `.gitattributes` keeps LF line endings, so bash doesn't fail on scripts checked out with CRLF.
