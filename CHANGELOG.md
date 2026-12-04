@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-04
+
 ### Added
 
 - Deterministic tests for the `review-pr` and `review-pr-feedback` scripts (`tests/pr-scripts/run.sh`), run in CI. The evals are retired.
