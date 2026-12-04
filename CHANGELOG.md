@@ -8,7 +8,7 @@
 
 ### Changed
 
-- `review-pr` and `review-pr-feedback` run without `gh` or `jq`: they read the same feeds and diff, and post the replies, with the agent's own GitHub tools. The README marks `gh`, `jq` and bash as recommended: the scripts make a review faster, cheaper and deterministic.
+- `review-pr` and `review-pr-feedback` run without `gh` or `jq`: they read the same feeds and diff, and post the replies, with the agent's own GitHub tools, and report what those tools can't read (such as whether a thread is resolved) as unknown. The README marks `gh`, `jq` and bash as recommended: the scripts make a review faster, cheaper and deterministic.
 - `review-ticket`'s fallback without the script also covers tickets outside Jira: it gathers with the tracker's and code host's tools, maps story, subtask and parent to the tracker's equivalents, and files the Task with the tracker's own tool, in Markdown where it takes it.
 
 ### Fixed

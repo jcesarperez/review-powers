@@ -19,7 +19,8 @@ server, the API): the description, CI, the three comment feeds (inline threads
 with resolved and outdated state, conversation comments, review bodies)
 through every page, each with its count, zero included; and the diff, with
 generated files (lock files, `linguist-generated`, generated folders) set
-aside.
+aside. A state your tools can't read is unknown, not false: say so (whether a
+thread is resolved needs GitHub's GraphQL API, logged in).
 
 We ship to a high-availability product. The cost of a bad merge is not a
 revert, it's a revert under load. Read for that.

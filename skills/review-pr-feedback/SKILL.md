@@ -19,7 +19,8 @@ Without `gh` or `jq`, read the same with the GitHub tools you have (an MCP
 server, the API): the three feeds (inline threads with their ids and resolved
 and outdated state, conversation comments, review bodies) through every page,
 each with its count, zero included; then compare `git rev-parse HEAD` with the
-PR's head commit.
+PR's head commit. A state your tools can't read is unknown, not false: say so
+(whether a thread is resolved needs GitHub's GraphQL API, logged in).
 
 Feedback hides on more feeds than the one you opened, so account for the feeds,
 not just the findings — an unread feed and an empty one look identical in a
