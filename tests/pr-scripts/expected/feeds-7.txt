@@ -1,0 +1,8 @@
+PR acme/hotel-api#7 (OPEN), author alice
+  head: PR <pr7> (feat/hot-310-group-discount), local 6890f33 (my-work), MISMATCH: file:line in the comments may not match your tree; check out the PR head first
+  feeds:
+  inline review comments: 4 in 3 threads (2 open, 1 resolved, 1 outdated; 2 from bots)
+  conversation comments:  2 (1 from bots)
+  review bodies:          2 reviews, 1 with a body (1 from bots)
+wrote to <tmp>/scratch/review-pr-feedback/hotel-api-7:
+  feeds.md inline.json conversation.json reviews.json head.json

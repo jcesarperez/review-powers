@@ -1,5 +1,7 @@
 # Evals
 
+**Retired 2026-12-04**: these cases are no longer run or maintained (see `CLAUDE.md`). Script behaviour is covered by the deterministic tests in `tests/`.
+
 Cases for `claude plugin eval`. Each one runs a skill against a made-up PR and
 grades the reply.
 

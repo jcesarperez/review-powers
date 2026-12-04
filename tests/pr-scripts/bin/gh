@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Fake gh for the review-pr and review-pr-feedback script tests. Answers from
+# files under $FAKE_GH_FIXTURES and logs every call to $FAKE_GH_LOG; a write
+# (-X, or a GraphQL mutation) also logs its body. Anything else fails loudly,
+# so a new call needs a fixture.
+#
+#   repo view [--json ...]          $FAKE_GH_CURRENT as nameWithOwner, else "not a git repo"
+#   repo view o/r                   repo/<o>-<r>.json
+#   pr view <N> -R o/r              pr/<o>-<r>-<N>.json
+#   pr diff <N> -R o/r              pr-diff/<o>-<r>-<N>.patch, or .err printed as the error
+#   pr checks <N> -R o/r            checks/<o>-<r>-<N>.json (exit 8, like gh with checks pending), or .err
+#   api [--paginate] <path>         api/<path>.json, [] when missing; a contents/ path is
+#                                   served raw from api/<path>, 404 when missing
+#   api graphql ... -F number=      graphql/<o>-<r>-<N>.json, or .err
+#   api graphql (mutation) -f id=   resolves that thread
+#   api -X <METHOD> <path> ...      logs the write and its body, answers an html_url
+# --jq / -q filters apply as in gh.
+
+set -u
+F="${FAKE_GH_FIXTURES:?FAKE_GH_FIXTURES not set}"
+LOG="${FAKE_GH_LOG:-/dev/null}"
+printf '%s\n' "$*" >>"$LOG"
+
+JQ="" REPO_ARG="" METHOD="" BODY="" QUERY="" ID="" OWNER="" NAME="" NUMBER="" FIELDS="" POS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --jq|-q) JQ="$2"; shift ;;
+    -R) REPO_ARG="$2"; shift ;;
+    -X) METHOD="$2"; shift ;;
+    --json|-H) shift ;;
+    --paginate) ;;
+    -f|-F)
+      case "$2" in
+        query=*) QUERY="${2#query=}" ;;
+        id=*) ID="${2#id=}" ;;
+        owner=*) OWNER="${2#owner=}" ;;
+        name=*) NAME="${2#name=}" ;;
+        number=*) NUMBER="${2#number=}" ;;
+        body=@-) BODY="$(cat)" ;;
+        body=@*) BODY="$(cat "${2#body=@}")" ;;
+        *) FIELDS="$FIELDS ${2}" ;;
+      esac
+      shift ;;
+    *) POS+=("$1") ;;
+  esac
+  shift
+done
+
+out() { if [ -n "$JQ" ]; then jq -rc "$JQ" "$1"; else cat "$1"; fi; }
+slug() { printf '%s-%s' "${1%%/*}" "${1#*/}"; }
+# fixture <base>: prints <base>.json, or fails with <base>.err; 1 when neither exists.
+fixture() {
+  if [ -f "$1.err" ]; then cat "$1.err" >&2; exit 1; fi
+  [ -f "$1.json" ] || return 1
+  out "$1.json"
+}
+
+case "${POS[0]:-} ${POS[1]:-}" in
+  "repo view")
+    if [ -z "${POS[2]:-}" ]; then
+      [ -n "${FAKE_GH_CURRENT:-}" ] || { echo "failed to run git: fatal: not a git repository" >&2; exit 1; }
+      jq -n --arg n "$FAKE_GH_CURRENT" '{nameWithOwner: $n}' >"${TMPDIR:-/tmp}/fake-gh-current.$$"
+      out "${TMPDIR:-/tmp}/fake-gh-current.$$"; rm -f "${TMPDIR:-/tmp}/fake-gh-current.$$"
+    else
+      fixture "$F/repo/$(slug "${POS[2]}")" ||
+        { echo "GraphQL: Could not resolve to a Repository with the name '${POS[2]}'. (repository)" >&2; exit 1; }
+    fi ;;
+  "pr view")
+    fixture "$F/pr/$(slug "$REPO_ARG")-${POS[2]}" ||
+      { echo "GraphQL: Could not resolve to a PullRequest with the number of ${POS[2]}. (repository.pullRequest)" >&2; exit 1; } ;;
+  "pr diff")
+    f="$F/pr-diff/$(slug "$REPO_ARG")-${POS[2]}"
+    if [ -f "$f.err" ]; then cat "$f.err" >&2; exit 1; fi
+    [ -f "$f.patch" ] || { echo "fake gh: no fixture $f.patch" >&2; exit 2; }
+    cat "$f.patch" ;;
+  "pr checks")
+    f="$F/checks/$(slug "$REPO_ARG")-${POS[2]}"
+    if [ -f "$f.err" ]; then cat "$f.err" >&2; exit 1; fi
+    [ -f "$f.json" ] || { echo "fake gh: no fixture $f.json" >&2; exit 2; }
+    out "$f.json"; exit 8 ;;
+  "api graphql")
+    if [ "${QUERY#mutation}" != "$QUERY" ]; then
+      printf 'WRITE graphql %s\n' "$ID" >>"$LOG"
+      jq -n --arg id "$ID" '{data: {resolveReviewThread: {thread: {id: $id, isResolved: true}}}}' >"${TMPDIR:-/tmp}/fake-gh-mut.$$"
+      out "${TMPDIR:-/tmp}/fake-gh-mut.$$"; rm -f "${TMPDIR:-/tmp}/fake-gh-mut.$$"
+      exit 0
+    fi
+    fixture "$F/graphql/$OWNER-$NAME-$NUMBER" ||
+      { echo "fake gh: no fixture graphql/$OWNER-$NAME-$NUMBER.json" >&2; exit 2; } ;;
+  api\ *)
+    path="${POS[1]%%\?*}"
+    if [ -n "$METHOD" ]; then
+      printf 'WRITE %s %s%s\n' "$METHOD" "$path" "$FIELDS" >>"$LOG"
+      [ -z "$BODY" ] || printf '%s\n' "$BODY" | sed 's/^/  | /' >>"$LOG"
+      jq -n --arg u "https://github.com/$path#fake" '{html_url: $u}' >"${TMPDIR:-/tmp}/fake-gh-w.$$"
+      out "${TMPDIR:-/tmp}/fake-gh-w.$$"; rm -f "${TMPDIR:-/tmp}/fake-gh-w.$$"
+      exit 0
+    fi
+    case "$path" in
+      */contents/*)
+        if [ -f "$F/api/$path" ]; then cat "$F/api/$path"
+        else echo "gh: Not Found (HTTP 404)" >&2; exit 1; fi ;;
+      *)
+        if [ -f "$F/api/$path.json" ]; then out "$F/api/$path.json"
+        elif [ -n "$JQ" ]; then echo '[]' | jq -rc "$JQ"
+        else echo '[]'; fi ;;
+    esac ;;
+  *)
+    echo "fake gh: unsupported call: $*" >&2; exit 2 ;;
+esac

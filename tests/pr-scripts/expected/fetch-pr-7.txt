@@ -1,0 +1,12 @@
+PR acme/hotel-api#7 (OPEN), author alice
+  main <- feat/hot-310-group-discount at <pr7>; +40 -3 in 12 files
+  stacked: no, base is the default branch main
+  ticket keys: HOT-310, HOT-311
+  CI: 4 checks: 1 pass, 1 fail, 1 pending, 1 other
+  feeds:
+  inline review comments: 4 in 3 threads (2 open, 1 resolved, 1 outdated; 2 from bots)
+  conversation comments:  2 (1 from bots)
+  review bodies:          2 reviews, 1 with a body (1 from bots)
+  diff: 3 files, 1 KB in diff.patch; 9 files left out (2 KB), listed in omitted.txt
+wrote to <tmp>/scratch/review-pr/hotel-api-7:
+  meta.json description.md ci.json feeds.md inline.json conversation.json reviews.json diff.patch generated.patch omitted.txt

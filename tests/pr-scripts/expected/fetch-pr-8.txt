@@ -1,0 +1,14 @@
+PR acme/hotel-api#8 (OPEN, draft), author dave
+  feat/base <- feat/child at 8888888; +2 -1 in 3 files
+  stacked: yes, base is feat/base, not the default branch main
+  ticket keys: none found
+  CI: 0 checks: 0 pass, 0 fail, 0 pending, 0 other
+  feeds:
+  inline review comments: 0 in 0 threads (0 open, 0 resolved, 0 outdated; 0 from bots)
+  conversation comments:  0 (0 from bots)
+  review bodies:          0 reviews, 0 with a body (0 from bots)
+  warning: thread state (resolved/outdated) unavailable: GraphQL: Resource not accessible by integration (repository.pullRequest.reviewThreads)
+  diff: 1 files, 1 KB in diff.patch; 2 files left out (1 KB), listed in omitted.txt
+  note: gh pr diff failed (could not find pull request diff: HTTP 406: Sorry, the diff exceeded the maximum number of files (300).); rebuilt from the files endpoint, files without a patch there are listed in omitted.txt as 'no patch'
+wrote to <tmp>/pr8-out:
+  meta.json description.md ci.json feeds.md inline.json conversation.json reviews.json diff.patch generated.patch omitted.txt

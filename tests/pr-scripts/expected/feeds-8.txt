@@ -1,0 +1,9 @@
+PR acme/hotel-api#8 (OPEN), author dave
+  head: PR 8888888 (feat/child), no local git checkout here, so nothing to compare
+  feeds:
+  inline review comments: 0 in 0 threads (0 open, 0 resolved, 0 outdated; 0 from bots)
+  conversation comments:  0 (0 from bots)
+  review bodies:          0 reviews, 0 with a body (0 from bots)
+  warning: thread state (resolved/outdated) unavailable: GraphQL: Resource not accessible by integration (repository.pullRequest.reviewThreads)
+wrote to <tmp>/scratch/review-pr-feedback/hotel-api-8:
+  feeds.md inline.json conversation.json reviews.json head.json

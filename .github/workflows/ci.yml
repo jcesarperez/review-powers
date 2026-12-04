@@ -26,6 +26,8 @@ jobs:
         run: cmp skills/review-pr/scripts/lib/feeds.sh skills/review-pr-feedback/scripts/lib/feeds.sh
       - name: review-ticket script tests
         run: tests/review-ticket/run.sh
+      - name: review-pr and review-pr-feedback script tests
+        run: tests/pr-scripts/run.sh
 
   # On main, a release must be complete: the version, the changelog and the tag agree.
   release-consistency:

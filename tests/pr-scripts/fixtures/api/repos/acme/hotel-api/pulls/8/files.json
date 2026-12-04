@@ -1,0 +1,13 @@
+[
+  {
+    "filename": "src/a.ts",
+    "patch": "@@ -1 +1 @@\n-a\n+b"
+  },
+  {
+    "filename": "assets/logo.png"
+  },
+  {
+    "filename": "yarn.lock",
+    "patch": "@@ -1 +1 @@\n-v1\n+v2"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "number": 8,
+  "title": "Child change",
+  "body": null,
+  "author": {
+    "login": "dave",
+    "type": "User"
+  },
+  "state": "OPEN",
+  "isDraft": true,
+  "baseRefName": "feat/base",
+  "headRefName": "feat/child",
+  "headRefOid": "8888888888888888888888888888888888888888",
+  "additions": 2,
+  "deletions": 1,
+  "changedFiles": 3,
+  "reviewDecision": null,
+  "url": "https://github.com/acme/hotel-api/pull/8"
+}

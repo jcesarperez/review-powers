@@ -1,0 +1,8 @@
+WRITE POST repos/acme/hotel-api/pulls/7/comments/101/replies
+  | Fixed in `abc1234`: "zero" now skips it.
+WRITE POST repos/acme/hotel-api/issues/7/comments
+  | Thanks, all addressed.
+WRITE graphql PRRT_aaa
+WRITE POST repos/acme/hotel-api/pulls/7/requested_reviewers reviewers[]=bob reviewers[]=carol
+WRITE PATCH repos/acme/hotel-api/pulls/7
+  | Fixed in `abc1234`: "zero" now skips it.

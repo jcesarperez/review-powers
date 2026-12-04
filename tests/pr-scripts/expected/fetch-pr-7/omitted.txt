@@ -1,0 +1,9 @@
+package-lock.json	187 bytes	lockfile
+api/client/index.ts	199 bytes	linguist-generated
+tests/__snapshots__/rate.snap	259 bytes	linguist-generated
+docs/gen/rates.md	187 bytes	linguist-generated
+openapi.yaml	157 bytes	OpenAPI spec
+web/app.min.js	169 bytes	minified or source map
+src/generated/types.ts	217 bytes	generated directory
+vendor/lib/util.go	193 bytes	vendored
+proto/rate.pb.go	181 bytes	generated code

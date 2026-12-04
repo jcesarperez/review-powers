@@ -1,0 +1,6 @@
+# generated clients
+*.ts text
+api/client/** linguist-generated
+*.snap linguist-generated=true
+/docs/gen/ linguist-generated
+src/keep.ts linguist-generated -linguist-generated

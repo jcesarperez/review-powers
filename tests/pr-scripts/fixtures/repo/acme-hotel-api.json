@@ -1,0 +1,6 @@
+{
+  "nameWithOwner": "acme/hotel-api",
+  "defaultBranchRef": {
+    "name": "main"
+  }
+}

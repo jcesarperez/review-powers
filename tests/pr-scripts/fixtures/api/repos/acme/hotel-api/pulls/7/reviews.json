@@ -1,0 +1,24 @@
+[
+  {
+    "id": 301,
+    "user": {
+      "login": "bob",
+      "type": "User"
+    },
+    "state": "CHANGES_REQUESTED",
+    "submitted_at": "2026-11-01T10:10:00Z",
+    "html_url": "https://github.com/acme/hotel-api/pull/7#pullrequestreview-301",
+    "body": "See the inline comment."
+  },
+  {
+    "id": 302,
+    "user": {
+      "login": "coderabbitai[bot]",
+      "type": "Bot"
+    },
+    "state": "COMMENTED",
+    "submitted_at": "2026-11-01T10:11:00Z",
+    "html_url": "https://github.com/acme/hotel-api/pull/7#pullrequestreview-302",
+    "body": "<!-- walkthrough -->\n"
+  }
+]

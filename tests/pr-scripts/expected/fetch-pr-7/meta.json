@@ -1,0 +1,24 @@
+{
+  "number": 7,
+  "title": "HOT-310: Group discount for UTF-8 names",
+  "author": {
+    "login": "alice",
+    "type": "User"
+  },
+  "state": "OPEN",
+  "isDraft": false,
+  "baseRefName": "main",
+  "headRefName": "feat/hot-310-group-discount",
+  "headRefOid": "<pr7-sha>",
+  "additions": 40,
+  "deletions": 3,
+  "changedFiles": 12,
+  "reviewDecision": "CHANGES_REQUESTED",
+  "url": "https://github.com/acme/hotel-api/pull/7",
+  "default_branch": "main",
+  "stacked": false,
+  "ticket_keys": [
+    "HOT-310",
+    "HOT-311"
+  ]
+}

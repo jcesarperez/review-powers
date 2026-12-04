@@ -1,0 +1,58 @@
+[
+  {
+    "id": 101,
+    "in_reply_to_id": null,
+    "path": "src/rates/rate.ts",
+    "line": 12,
+    "original_line": 12,
+    "user": {
+      "login": "bob",
+      "type": "User"
+    },
+    "created_at": "2026-11-01T10:00:00Z",
+    "html_url": "https://github.com/acme/hotel-api/pull/7#discussion_r101",
+    "body": "The discount applies twice when `groupSize` is 0."
+  },
+  {
+    "id": 102,
+    "in_reply_to_id": 101,
+    "path": "src/rates/rate.ts",
+    "line": 12,
+    "original_line": 12,
+    "user": {
+      "login": "alice",
+      "type": "User"
+    },
+    "created_at": "2026-11-01T11:00:00Z",
+    "html_url": "https://github.com/acme/hotel-api/pull/7#discussion_r102",
+    "body": "Good catch,\nfixing."
+  },
+  {
+    "id": 103,
+    "in_reply_to_id": null,
+    "path": "src/rates/discount.ts",
+    "line": null,
+    "original_line": 40,
+    "user": {
+      "login": "coderabbitai[bot]",
+      "type": "Bot"
+    },
+    "created_at": "2026-11-01T10:05:00Z",
+    "html_url": "https://github.com/acme/hotel-api/pull/7#discussion_r103",
+    "body": "<!-- fingerprint: abc\nsecond line -->\n**Potential issue**\n\n\n\nRounding loses a cent.\n<!-- end -->"
+  },
+  {
+    "id": 104,
+    "in_reply_to_id": null,
+    "path": "src/keep.ts",
+    "line": 3,
+    "original_line": 3,
+    "user": {
+      "login": "sonar-ci",
+      "type": "Bot"
+    },
+    "created_at": "2026-11-01T10:06:00Z",
+    "html_url": "https://github.com/acme/hotel-api/pull/7#discussion_r104",
+    "body": "Unused import."
+  }
+]

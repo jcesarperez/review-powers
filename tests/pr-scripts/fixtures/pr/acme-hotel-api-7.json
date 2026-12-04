@@ -1,0 +1,19 @@
+{
+  "number": 7,
+  "title": "HOT-310: Group discount for UTF-8 names",
+  "body": "<!-- PR template: describe the change -->\nAdds a group discount. Fixes HOT-311; the cache key is SHA-256.\n\n\n\nSee ISO-8601 dates.\n",
+  "author": {
+    "login": "alice",
+    "type": "User"
+  },
+  "state": "OPEN",
+  "isDraft": false,
+  "baseRefName": "main",
+  "headRefName": "feat/hot-310-group-discount",
+  "headRefOid": "SET_BY_RUN_SH",
+  "additions": 40,
+  "deletions": 3,
+  "changedFiles": 12,
+  "reviewDecision": "CHANGES_REQUESTED",
+  "url": "https://github.com/acme/hotel-api/pull/7"
+}

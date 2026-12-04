@@ -1,0 +1,5 @@
+replied to inline comment 101: https://github.com/repos/acme/hotel-api/pulls/7/comments/101/replies#fake
+posted conversation comment on #7: https://github.com/repos/acme/hotel-api/issues/7/comments#fake
+resolve thread: PRRT_aaa resolved=true
+re-requested review from bob carol on #7: https://github.com/repos/acme/hotel-api/pulls/7/requested_reviewers#fake
+updated description of #7: https://github.com/repos/acme/hotel-api/pulls/7#fake

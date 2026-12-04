@@ -1,0 +1,84 @@
+diff --git a/src/rates/rate.ts b/src/rates/rate.ts
+index 1111111..2222222 100644
+--- a/src/rates/rate.ts
++++ b/src/rates/rate.ts
+@@ -1 +1 @@
+-old src/rates/rate.ts
++new src/rates/rate.ts
+diff --git a/package-lock.json b/package-lock.json
+index 1111111..2222222 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1 +1 @@
+-old package-lock.json
++new package-lock.json
+diff --git a/api/client/index.ts b/api/client/index.ts
+index 1111111..2222222 100644
+--- a/api/client/index.ts
++++ b/api/client/index.ts
+@@ -1 +1 @@
+-old api/client/index.ts
++new api/client/index.ts
+diff --git a/tests/__snapshots__/rate.snap b/tests/__snapshots__/rate.snap
+index 1111111..2222222 100644
+--- a/tests/__snapshots__/rate.snap
++++ b/tests/__snapshots__/rate.snap
+@@ -1 +1 @@
+-old tests/__snapshots__/rate.snap
++new tests/__snapshots__/rate.snap
+diff --git a/docs/gen/rates.md b/docs/gen/rates.md
+index 1111111..2222222 100644
+--- a/docs/gen/rates.md
++++ b/docs/gen/rates.md
+@@ -1 +1 @@
+-old docs/gen/rates.md
++new docs/gen/rates.md
+diff --git a/src/keep.ts b/src/keep.ts
+index 1111111..2222222 100644
+--- a/src/keep.ts
++++ b/src/keep.ts
+@@ -1 +1 @@
+-old src/keep.ts
++new src/keep.ts
+diff --git a/openapi.yaml b/openapi.yaml
+index 1111111..2222222 100644
+--- a/openapi.yaml
++++ b/openapi.yaml
+@@ -1 +1 @@
+-old openapi.yaml
++new openapi.yaml
+diff --git a/web/app.min.js b/web/app.min.js
+index 1111111..2222222 100644
+--- a/web/app.min.js
++++ b/web/app.min.js
+@@ -1 +1 @@
+-old web/app.min.js
++new web/app.min.js
+diff --git a/src/generated/types.ts b/src/generated/types.ts
+index 1111111..2222222 100644
+--- a/src/generated/types.ts
++++ b/src/generated/types.ts
+@@ -1 +1 @@
+-old src/generated/types.ts
++new src/generated/types.ts
+diff --git a/vendor/lib/util.go b/vendor/lib/util.go
+index 1111111..2222222 100644
+--- a/vendor/lib/util.go
++++ b/vendor/lib/util.go
+@@ -1 +1 @@
+-old vendor/lib/util.go
++new vendor/lib/util.go
+diff --git a/proto/rate.pb.go b/proto/rate.pb.go
+index 1111111..2222222 100644
+--- a/proto/rate.pb.go
++++ b/proto/rate.pb.go
+@@ -1 +1 @@
+-old proto/rate.pb.go
++new proto/rate.pb.go
+diff --git a/src/rates/discount.ts b/src/rates/discount.ts
+index 1111111..2222222 100644
+--- a/src/rates/discount.ts
++++ b/src/rates/discount.ts
+@@ -1 +1 @@
+-old src/rates/discount.ts
++new src/rates/discount.ts

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Deterministic tests for the `review-pr` and `review-pr-feedback` scripts (`tests/pr-scripts/run.sh`), run in CI. The evals are retired.
+
 ### Fixed
 
 - `review-ticket` finds PRs whose branch starts with the key (`feature/KEY-…`) even when the key appears nowhere else; before, the branch was only checked on PRs the text search had already returned.

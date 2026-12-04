@@ -1,0 +1,21 @@
+diff --git a/src/rates/rate.ts b/src/rates/rate.ts
+index 1111111..2222222 100644
+--- a/src/rates/rate.ts
++++ b/src/rates/rate.ts
+@@ -1 +1 @@
+-old src/rates/rate.ts
++new src/rates/rate.ts
+diff --git a/src/keep.ts b/src/keep.ts
+index 1111111..2222222 100644
+--- a/src/keep.ts
++++ b/src/keep.ts
+@@ -1 +1 @@
+-old src/keep.ts
++new src/keep.ts
+diff --git a/src/rates/discount.ts b/src/rates/discount.ts
+index 1111111..2222222 100644
+--- a/src/rates/discount.ts
++++ b/src/rates/discount.ts
+@@ -1 +1 @@
+-old src/rates/discount.ts
++new src/rates/discount.ts

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "build",
+    "state": "SUCCESS",
+    "bucket": "pass",
+    "workflow": "CI",
+    "link": "https://ci.example/1"
+  },
+  {
+    "name": "test",
+    "state": "FAILURE",
+    "bucket": "fail",
+    "workflow": "CI",
+    "link": "https://ci.example/2"
+  },
+  {
+    "name": "lint",
+    "state": "IN_PROGRESS",
+    "bucket": "pending",
+    "workflow": "CI",
+    "link": "https://ci.example/3"
+  },
+  {
+    "name": "deploy-preview",
+    "state": "SKIPPED",
+    "bucket": "skipping",
+    "workflow": "CD",
+    "link": "https://ci.example/4"
+  }
+]

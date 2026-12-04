@@ -1,0 +1,22 @@
+[
+  {
+    "id": 201,
+    "user": {
+      "login": "carol",
+      "type": "User"
+    },
+    "created_at": "2026-11-01T12:00:00Z",
+    "html_url": "https://github.com/acme/hotel-api/pull/7#issuecomment-201",
+    "body": "Does this need a migration?"
+  },
+  {
+    "id": 202,
+    "user": {
+      "login": "github-actions[bot]",
+      "type": "Bot"
+    },
+    "created_at": "2026-11-01T12:01:00Z",
+    "html_url": "https://github.com/acme/hotel-api/pull/7#issuecomment-202",
+    "body": "<!-- coverage-report -->\nCoverage 81%"
+  }
+]

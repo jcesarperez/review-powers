@@ -1,0 +1,3 @@
+PR acme/hotel-api#7 checked out, detached at <pr7>
+  <tmp>/scratch/review-pr/hotel-api-7/worktree
+  remove it when the review ends: <root>/skills/review-pr/scripts/checkout-pr.sh https://github.com/acme/hotel-api/pull/7 --cleanup
