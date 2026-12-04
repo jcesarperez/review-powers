@@ -183,6 +183,40 @@ fails "reply.sh: an empty body is refused" "body file is missing or empty" "$FB/
 fails "reply.sh: no command prints the usage" "Usage:" "$FB/reply.sh"
 assert "reply.sh: a refused command writes nothing" sh -c "! grep -q '^WRITE' '$T/gh.log'"
 
+# --- a missing tool -----------------------------------------------------------------
+# Without gh or jq every script stops before doing anything, naming the tool:
+# that message is what sends the agent to the SKILL.md fallback.
+# path_without <tool>: this PATH, each dir holding <tool> swapped for a copy of it
+# (symlinks) without <tool>.
+path_without() {
+  local tool="$1" out="" d f i=0 sd
+  local IFS=:
+  for d in $PATH; do
+    [ -d "$d" ] || continue
+    if [ -e "$d/$tool" ]; then
+      i=$((i + 1)); sd="$T/no-$tool/$i"; mkdir -p "$sd"
+      for f in "$d"/*; do [ "${f##*/}" = "$tool" ] || ln -s "$f" "$sd/${f##*/}"; done
+      out="$out:$sd"
+    else out="$out:$d"; fi
+  done
+  echo "${out#:}"
+}
+mkdir -p "$T/tmpdir" "$T/scratch"
+for tool in gh jq; do
+  P="$(path_without "$tool")"
+  scratch_before="$(ls -R "$T/scratch")"
+  for cmd in "$PR/fetch-pr.sh acme/hotel-api#7" "$PR/checkout-pr.sh acme/hotel-api#7" \
+             "$FB/feeds.sh acme/hotel-api#7" "$FB/reply.sh resolve PRRT_aaa"; do
+    script="${cmd%% *}"
+    fails "${script##*/}: without $tool, says so" "$tool is not installed" \
+      env PATH="$P" TMPDIR="$T/tmpdir" /bin/bash -c "cd '$CLONE' && $cmd"
+  done
+  assert "without $tool: nothing written to the scratch dir" test "$(ls -R "$T/scratch")" = "$scratch_before"
+  assert "without $tool: no temp dir left" test -z "$(ls -A "$T/tmpdir")"
+done
+assert "without gh or jq: nothing posted, the user's checkout untouched" sh -c \
+  "! grep -q '^WRITE' '$T/gh.log' && [ \"\$(git -C '$CLONE' for-each-ref --format='%(refname)' refs/heads)\" = '$refs_before' ] && [ -f '$CLONE/wip.txt' ]"
+
 echo
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
