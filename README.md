@@ -16,11 +16,9 @@ The third one goes a step further: it reviews a whole story or ticket at once, w
 |---|---|---|
 | `review-pr` | You have to review someone's PR | What could break at deploy, real bugs, design calls you should check yourself, tests, simplicity. Then a numbered list of findings with a recommendation for each. |
 | `review-pr-feedback` | You got review comments on your PR | A verdict per comment: is it right, and is it worth doing? Then it fixes what you pick and replies to every comment. |
-| `review-ticket` (beta) | A Jira story or ticket is done: all its PRs merged, maybe across repos | The ticket reviewed as one change, opening with how the feature works as diagrams. What no single PR review could see: contracts that drifted between repos, ACs nobody covered, leftovers, what's still owed at deploy. Then it files the improvements you pick as one follow-up Task, and can save the whole report as an HTML page. |
+| `review-ticket` | A Jira story or ticket is done: all its PRs merged, maybe across repos | The ticket reviewed as one change, opening with how the feature works as diagrams. What no single PR review could see: contracts that drifted between repos, ACs nobody covered, leftovers, what's still owed at deploy. Then it files the improvements you pick as one follow-up Task, and can save the whole report as an HTML page. |
 
 All three stop and wait for you. Nothing gets commented, committed, pushed or filed until you decide.
-
-`review-ticket` is in beta: I use it on real tickets, but its report and the follow-up Task are still changing.
 
 They don't teach your agent how to code. Your code and architecture conventions belong in your own setup (`CLAUDE.md`, `AGENTS.md`...). These skills only decide what lands on your desk and how.
 
@@ -39,14 +37,6 @@ It works with Claude Code, Codex, Cursor, Copilot, Gemini CLI and other agents t
 ```
 /plugin marketplace add jcesarperez/review-powers
 /plugin install review-powers@review-powers
-```
-
-### Latest development version
-
-`main` is always the latest release. To try what is coming next:
-
-```bash
-npx skills add jcesarperez/review-powers#develop
 ```
 
 ### Manual
@@ -166,7 +156,7 @@ Every report opens with the linked title, one line on what changes, and a diagra
 </details>
 
 <details>
-<summary><b><code>review-ticket</code></b> (beta): a finished ticket, across PRs and repos</summary>
+<summary><b><code>review-ticket</code></b>: a finished ticket, across PRs and repos</summary>
 
 > **[ABC-123](https://example.atlassian.net/browse/ABC-123): Show the shipping cost at checkout**
 > When a customer checks out, the page shows the shipping options with their price and adds the chosen one to the total.
